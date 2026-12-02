@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yiğit Atılgan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Yiğit Atılgan, Professor of Finance at Sabancı Business School. Research in empirical asset pricing, international equity markets, downside risk, behavioral and climate finance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
+<style>
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+img{max-width:100%}
+/* Layout: a quiet top bar, one reading column (max ~880px); research lists set like a CV with the year in a left gutter. */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --ink:#1B1B1F; --muted:#606069; --rule:#E7E5E6;
+  --accent:#8A1F2E; --accent-ink:#FFFFFF; --accent-soft:#F6ECEE; --chip:#F3F2F3;
+  --f-ui:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-read:var(--f-ui);
+  --f-mono:var(--f-ui);
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+
+/* top bar */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
+.brand{font-weight:600;font-size:1.05rem;color:var(--ink);letter-spacing:.01em}
+.brand:hover{text-decoration:none}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{display:block;padding:6px 10px;color:var(--muted);font-size:.94rem;font-weight:500;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink);text-decoration:none}
+nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+
+main{padding-block:40px 64px}
+section.view,.stack{display:grid;gap:36px}
+h1,h2,h3{text-wrap:balance;margin:0}
+h1{font-size:2rem;line-height:1.15;font-weight:600;letter-spacing:-.01em}
+h2{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.page-head{display:grid;gap:10px}
+.lede{font-family:var(--f-read);font-size:1.08rem;color:var(--muted);max-width:65ch;margin:0}
+.block{display:grid;gap:18px}
+
+/* home */
+.intro{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:start}
+.portrait{display:grid;gap:14px}
+.portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:2px;display:block}
+.profile-links{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.95rem}
+.profile-links a{font-weight:500}
+.who{display:grid;gap:18px;min-width:0}
+.role{font-size:1rem;color:var(--muted);margin:4px 0 0}
+.bio{font-family:var(--f-read);font-size:1.06rem;line-height:1.65;max-width:65ch;display:grid;gap:12px}
+.bio p{margin:0}
+.interests{margin:0;font-size:.98rem;max-width:65ch}
+.yr{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:.15em}
+.contact{display:grid;gap:4px;font-size:.95rem}
+.contact .sel{user-select:all;font-family:var(--f-mono);font-size:.88rem}
+
+/* entries */
+.list{list-style:none;margin:0;padding:0;display:grid}
+.entry{display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:16px;padding-block:16px;border-bottom:1px solid var(--rule)}
+.entry:last-child{border-bottom:0}
+.entry .body{display:grid;gap:4px;min-width:0}
+.ttl{font-family:var(--f-read);font-size:1.08rem;font-weight:600;line-height:1.35;color:var(--ink)}
+a.ttl:hover{color:var(--accent);text-decoration:none}
+.meta{font-size:.92rem;color:var(--muted)}
+.meta em{color:var(--ink);font-style:italic;font-family:var(--f-read)}
+.actions{display:flex;flex-wrap:wrap;column-gap:18px;row-gap:4px;margin-top:4px}
+.btn{font:500 .86rem/1.4 var(--f-ui);padding:0;border:0;background:none;color:var(--accent);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.btn:hover{text-decoration:underline;text-underline-offset:3px}
+.btn.abs .car{font-size:.7em;transition:transform .15s}
+.btn.abs[aria-expanded="true"] .car{transform:rotate(90deg)}
+.abstract{font-family:var(--f-read);font-size:.98rem;line-height:1.6;max-width:68ch;margin-top:8px;padding-left:14px;border-left:1px solid var(--rule);color:var(--ink)}
+.tag{font:500 .7rem/1 var(--f-mono);letter-spacing:.06em;color:var(--muted);margin-left:8px}
+.status{font-size:.88rem;color:var(--accent)}
+
+/* CEF */
+.series{display:grid;gap:28px}
+.ser{display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:16px}
+.ser .n{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);padding-top:.3em;font-variant-numeric:tabular-nums}
+.ser h3{font-family:var(--f-read);font-size:1.12rem;font-weight:600}
+.ser .sub{font-size:.88rem;color:var(--muted);margin:2px 0 8px}
+.eps{margin:0;padding:0;list-style:none;columns:2;column-gap:32px;font-size:.93rem}
+.eps li{break-inside:avoid;padding-block:3px;display:grid;grid-template-columns:1.8rem minmax(0,1fr)}
+.eps li span{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);padding-top:.2em}
+
+/* media */
+.topic{display:grid;gap:4px}
+.topic>p{font-family:var(--f-read);color:var(--muted);margin:0;max-width:65ch}
+.outlet{font-weight:600;color:var(--ink);font-size:.9rem}
+
+/* teaching */
+.levels{display:grid;gap:22px}
+.level{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:16px}
+.level h3{font-size:.95rem;font-weight:600;padding-top:3px}
+.courses{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.98rem}
+.courses li.now::after{content:"Currently taught";font:500 .7rem/1 var(--f-mono);letter-spacing:.04em;color:var(--accent);margin-left:10px}
+
+footer{border-top:1px solid var(--rule);padding-block:20px;font-size:.85rem;color:var(--muted)}
+
+@media (max-width:720px){
+  .intro{grid-template-columns:1fr;gap:24px}
+  .portrait{grid-template-columns:140px minmax(0,1fr);align-items:start}
+  .eps{columns:1}
+  .level{grid-template-columns:1fr;gap:8px}
+  h1{font-size:1.7rem}
+  .bar .wrap{flex-direction:column;align-items:stretch;gap:6px;padding-block:10px 6px}
+  nav{overflow-x:auto;scrollbar-width:none;min-width:0;max-width:100%}
+  .bar .wrap>*{min-width:0}
+  nav ul{flex-wrap:nowrap}
+  nav a{white-space:nowrap}
+}
+@media (max-width:420px){
+  .portrait{grid-template-columns:1fr}
+  .portrait img{max-width:200px}
+  .entry,.ser{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#home">Yiğit Atılgan</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#home" data-view="home">Home</a></li>
+        <li><a href="#research" data-view="research">Research</a></li>
+        <li><a href="#cef" data-view="cef">CEF</a></li>
+        <li><a href="#media" data-view="media">Media</a></li>
+        <li><a href="#teaching" data-view="teaching">Teaching</a></li>
+        <li><a href="cv.pdf">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="intro">
+    <div class="portrait">
+      <img src="images/headshot.jpg" alt="Portrait of Yiğit Atılgan" width="460" height="575" onerror="this.remove()">
+      <ul class="profile-links">
+        <li><a href="cv.pdf">Curriculum vitae</a></li>
+        <li><a href="https://scholar.google.com/citations?user=6OQlqSEAAAAJ&hl=en">Google Scholar</a></li>
+        <li><a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=1391697">SSRN</a></li>
+        <li><a href="https://orcid.org/0000-0003-3818-3300">ORCID</a></li>
+        <li><a href="https://www.scopus.com/authid/detail.uri?authorId=55822189700">Scopus</a></li>
+      </ul>
+    </div>
+    <div class="who">
+      <div>
+        <h1>Yiğit Atılgan</h1>
+        <p class="role">Professor of Finance, Sabancı Business School, Sabancı University</p>
+      </div>
+      <div class="bio">
+        <p>I am a Professor of Finance at Sabancı Business School and Director of Sabancı University's Center of Excellence in Finance (CEF). My research is in empirical asset pricing: the cross-section of equity returns, downside and tail risk, investor behavior and climate finance, with a focus on international and emerging markets, including Borsa Istanbul.</p>
+        <p>My work has appeared in the <i>Journal of Financial Economics</i>, the <i>Journal of Business &amp; Economic Statistics</i>, the <i>Journal of Money, Credit and Banking</i>, the <i>Journal of Banking and Finance</i> and the <i>Journal of International Money and Finance</i>, among others. I serve as Associate Editor of <i>Applied Economics</i> and <i>Applied Economics Letters</i>. I received the Science Academy Young Scientist Award (BAGEP) in 2020 and the Turkish Academy of Sciences Outstanding Young Scientists Award (TÜBA-GEBİP) in 2021.</p>
+        <p>I hold a PhD in Finance from Baruch College, City University of New York, an MS in Finance from the Simon School of Business, University of Rochester, and a BA in Business Administration from Boğaziçi University. I am a CFA charterholder.</p>
+      </div>
+      <div class="block">
+        <h2>Research interests</h2>
+        <p class="interests">Empirical asset pricing · International and emerging equity markets · Downside and tail risk · Behavioral finance · Climate finance · Funds and derivatives</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>Contact</h2>
+    <div class="contact">
+      <span class="sel">yigit.atilgan@sabanciuniv.edu</span>
+      <span>+90 216 483 9663</span>
+      <span>Sabancı Business School, Sabancı University, Orta Mahalle, 34956 Tuzla, Istanbul, Türkiye</span>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="view" id="v-research" hidden>
+  <div class="page-head">
+    <h1>Research</h1>
+    <p class="lede">Journal publications, working papers, books and book chapters, with abstracts. Citation counts are on my <a href="https://scholar.google.com/citations?user=6OQlqSEAAAAJ&hl=en">Google Scholar profile</a>.</p>
+  </div>
+  <div class="block"><h2>Journal publications</h2><ul class="list" id="pubs"></ul></div>
+  <div class="block"><h2>Working papers</h2><ul class="list" id="wp"></ul></div>
+  <div class="block"><h2>Books</h2><ul class="list" id="books"></ul></div>
+  <div class="block"><h2>Book chapters</h2><ul class="list" id="chapters"></ul></div>
+</section>
+
+<!-- CEF -->
+<section class="view" id="v-cef" hidden>
+  <div class="page-head">
+    <h1>Center of Excellence in Finance</h1>
+    <p class="lede">As Director of Sabancı University's Center of Excellence in Finance (CEF), I write research reports on Turkish capital markets and record lecture series in Turkish for practitioners and students.</p>
+  </div>
+  <div class="block"><h2>Research reports</h2><ul class="list" id="reports"></ul></div>
+  <div class="block">
+    <h2>Lecture series</h2>
+    <div class="series" id="series"></div>
+  </div>
+</section>
+
+<!-- MEDIA -->
+<section class="view" id="v-media" hidden>
+  <div class="page-head">
+    <h1>Media</h1>
+    <p class="lede">Columns, interviews and press coverage of my research, grouped by topic. Items marked TR are in Turkish.</p>
+  </div>
+  <div id="topics" class="stack"></div>
+</section>
+
+<!-- TEACHING -->
+<section class="view" id="v-teaching" hidden>
+  <div class="page-head">
+    <h1>Teaching</h1>
+    <p class="lede">Courses I teach and have taught at Sabancı Business School.</p>
+  </div>
+  <div class="levels" id="levels"></div>
+</section>
+
+</main>
+
+<footer><div class="wrap">© 2026 Yiğit Atılgan · Sabancı Business School</div></footer>
+
+<script>
+const ssrn = id => "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=" + id;
+const doi = d => "https://doi.org/" + d;
+
+const WORKING = [
+ {t:"Price-Path Convexity Around the World", w:"K. Ozgur Demirtas, A. Doruk Gunaydin and Aynur Dilan Tosun", y:2026, s:"7718798",
+  a:"Gulen and Woeppel (2026) show that stocks with convex recent price paths earn lower subsequent returns in the US. We investigate whether this relation holds in 23 developed equity markets outside the US. A value-weighted strategy that buys low-convexity stocks and sells high-convexity stocks earns significantly positive returns in 18 markets and significantly positive factor model alphas in 17 markets with a median return of 0.79% per month which is almost identical to its US counterpart. None of the markets displays a significant relation of the opposite sign. The relation survives equal weighting, decile sorts, shorter estimation and holding horizons and firm-level controls. The magnitude of the convexity effect varies considerably across markets. In univariate tests, the effect is larger where investors are more individualistic and less financially literate, the demand for lottery-like stocks is stronger, and idiosyncratic volatility and price synchronicity are higher. These patterns are consistent with an explanation based on overextrapolation that persists where arbitrage is risky."},
+ {t:"Institutions Meet Individual Investors: Resolution of Uncertainty in the Equity Market", w:"Turan G. Bali, A. Doruk Gunaydin and Thomas Jansson", y:2026, s:"6833059",
+  a:"This paper investigates the cross-sectional predictive power of uncertainty for future equity returns, drawing a fundamental distinction between systematic and firm-specific uncertainty. We consider an equity market populated by two types of investors: sophisticated institutional investors who trade rationally by exploiting mispricing, and naïve retail investors who overweight the probability and severity of salient tail events. Using U.S. institutional and hedge fund holdings as well as Swedish household-level data, we find a significantly negative relation between future stock returns and both systematic and firm-specific uncertainty and show that systematic (firm-specific) uncertainty premium is more pronounced in stocks predominantly held and acquired by institutional (retail) investors."},
+ {t:"Investor Memory and the Cross-Section of Equity Returns in China", w:"K. Ozgur Demirtas, A. Doruk Gunaydin and Aynur Dilan Tosun", y:2025, s:"5487389", a:"This paper investigates the implications of associative recall for cross-sectional return variation in the Chinese equity market. We hypothesize that stock-level cues such as the return a stock records in a given month, the volatility of its daily returns within that month and unusually heavy trading activity trigger the retrieval of past experiences, and that investors weight those experiences according to how closely they resemble the cues observed today. Returns realized in the wake of the episodes that best match current cues therefore carry disproportionate influence over the expectations formed at present. We find that a strategy that is long (short) in stocks with lower (higher) memory-based return expectations earns higher (lower) future returns. The effect is larger in China than it is in the U.S. Since the measure, the cue set and the estimation window are identical across the two markets, this gap is difficult to reconcile with a risk-based or mechanical account of the measure and instead points to the retail composition of the Chinese investor base as the operative mechanism. Moreover, the effect concentrates among smaller equities that face steeper arbitrage costs, and it survives controls for a wide range of cross-sectional return determinants, risk proxies and competing behavioral patterns such as recency and salience. Consistent with a mispricing interpretation, the profitability of a memory-based strategy derives from the correction of undervaluation rather than from overvaluation that China’s short-sale restrictions would leave unexploited."},
+ {t:"Does the Carbon Premium Reflect Risk or Outperformance?", w:"K. Ozgur Demirtas, Alex Edmans and A. Doruk Gunaydin", y:2023, s:"4573622",
+  extra:[["VoxEU column","https://cepr.org/voxeu/columns/why-carbon-emissions-are-associated-higher-stock-returns"]],
+  a:"Prior research documents a carbon premium in realized returns, assuming they proxy for expected returns and thus the cost of capital. We find that the carbon premium partially reflects unexpected returns and thus outperformance. Companies with higher scope 1, 2, or 3 emissions enjoy superior earnings surprises and announcement returns; earnings announcements explain 20-40% of the annual premium. We find similar results for emissions changes but not intensities, consistent with earlier evidence on realized returns. Our results suggest that the carbon premium, where it exists, partially arises from an unpriced externality rather than the market pricing in carbon transition risk."}
+];
+
+const PUBS = [
+ {t:"Brand Premium: Evidence from Asia", j:"Pacific-Basin Finance Journal", y:2026, v:"100, 103335", w:"K. Ozgur Demirtas, A. Doruk Gunaydin and Aynur Dilan Tosun", d:"10.1016/j.pacfin.2026.103335", s:"5702646", a:"This paper examines the relation between brand values and the cross-section of equity returns in China, Japan and Korea. Using Interbrand's best brand lists for each local market, we find that a value-weighted portfolio of stocks with top brands generates an annual abnormal return of 6-10%. This result is robust to alternative portfolio weighting schemes and the inclusion of intangibility-related factors in the pricing models. Moreover, the inclusion and exclusion of top brands in the updated lists enhances the magnitude of the brand premium. Cross-sectional regressions that control for a variety of firm characteristics including intangible ones reiterate the finding that stocks with highly valuable brands exhibit outperformance. These results are consistent with the hypothesis that market participants underestimate the value of brands when they perform company valuations."},
+ {t:"Economic Uncertainty and the Beta Anomaly in G10 Countries", j:"Finance Research Letters", y:2026, v:"108, 110484", w:"K. Ozgur Demirtas, A. Doruk Gunaydin and Aynur Dilan Tosun", d:"10.1016/j.frl.2026.110484", s:"6729938",
+  a:"The beta anomaly, whereby low-beta stocks outperform high-beta stocks on a risk-adjusted basis, remains a persistent challenge to the Capital Asset Pricing Model. A recent study by Cao et al. (2025) links this pattern in U.S. equities to a state-dependent leverage-constraint channel, in which subdued ambiguity and risk aversion during low uncertainty periods push constrained investors toward high-beta stocks, inflating their prices and depressing subsequent returns. We test whether this conditional mechanism extends to the G10 economies. After confirming the original U.S. result over a longer horizon, we partition each international market into high-and low-uncertainty regimes using the global EPU index over 1997-2025. Across most G10 markets, the negative relationship between market beta and CAPM alpha weakens or disappears during high-uncertainty periods, but becomes significantly more pronounced when uncertainty is low. The pattern survives alternative specifications of the global index, country-level EPU measures, and different beta estimation methods."},
+ {t:"Pollution Premium: Further Evidence", j:"Global Finance Journal", y:2026, v:"71, 101288", w:"K. Ozgur Demirtas and A. Doruk Gunaydin", d:"10.1016/j.gfj.2026.101288", s:"4974375",
+  a:"This paper presents novel empirical evidence related to the pollution premium. We find that the premium is only present within but not across industries and investors price scaled emissions but not the level of nor growth in total emissions. The pollution premium has become more pronounced in recent years and is stronger during periods of heightened climate policy uncertainty and environmental concerns. Companies with higher emission intensities experience higher earnings volatility and are more exposed to policy-driven revenue shocks consistent with a risk story. Mispricing tests based on costly arbitrage, informational frictions and earnings surprises do not produce results strong enough to subsume the pollution premium. Although firms with higher emission intensities have lower institutional ownership by investment advisers, the economic magnitude of such divestment is also small."},
+ {t:"Do Polluters Outperform Non-Polluters?", j:"Applied Economics Letters", y:2026, v:"33(10), 1496–1501", w:"K. Ozgur Demirtas and A. Doruk Gunaydin", d:"10.1080/13504851.2024.2440081", s:"4828452",
+  a:"This paper investigates whether industrial companies with more toxic emissions outperform those with less toxic emissions. First, firms that pollute the most do not consistently outperform those that pollute the least in an almost stochastic dominance sense. Moreover, firms with average amounts of emissions occasionally outperform firms that pollute the least due to the non-uniform pattern in mean returns across emission portfolios. Second, although a hedge portfolio that is long (short) in the most (least) brown firms earns significantly positive alphas based on standard asset pricing models, these abnormal returns can become statistically insignificant when factors from multiple models are combined. Third, although the highest-emission quintile generates superior reward-to-risk ratios and manipulation-proof performance measures than the lowest-emission quintile, the pattern across portfolios is once again not uniform."},
+ {t:"Regret in Global Equity Markets", j:"International Review of Financial Analysis", y:2025, v:"103, 104198", w:"K. Ozgur Demirtas, A. Doruk Gunaydin and Aynur Dilan Tosun", d:"10.1016/j.irfa.2025.104198", s:"4941237",
+  a:"This paper investigates the relation between investment regret and the cross-section of equity returns in an international context. We measure the regret from investing in a stock as the negative of the difference between the stock's return and the maximum return that could have been achieved by a stock either in the same industry or with a similar market capitalization or book-to-market ratio. Next, we calculate one-month-ahead returns to a portfolio that is long (short) in high-regret (low-regret) stocks. First, the positive relation between regret and future returns is stronger for equal-weighted portfolios suggesting that it is more acute for small stocks. Second, the regret effect is stronger in emerging markets compared to developed markets. Third, size-based regret is more pronounced compared to industry-or value-based regret. Fourth, the effect of regret on stock returns tends to gradually decline when calculated over multiple periods. These findings are robust after controlling for various asset pricing factors and firm-specific attributes."},
+ {t:"Aggregate Earnings and Global Equity Returns", j:"Journal of International Financial Markets, Institutions & Money", y:2025, v:"100, 102125", w:"K. Ozgur Demirtas, A. Doruk Gunaydin, Aynur Dilan Tosun and Duygu Zirek", d:"10.1016/j.intfin.2025.102125", s:"4759204",
+  a:"This paper compares the predictive power of aggregate earnings for equity returns in international markets. We rank 51 non-US countries based on the time-series averages of their price synchronicity and market concentration measures, calculated at the firm-level using daily data. We find that aggregate earnings negatively predict one-quarter-ahead stock returns in country groups that contain less synchronous and concentrated markets, as opposed to country groups that contain more synchronous and concentrated markets. We attribute the negative predictive power of aggregate earnings to a business cycle effect since high (low) corporate earnings correspond to economic expansions (contractions) which tend to be associated with negative (positive) risk premia. However, this business cycle effect is offset by the positive relation between firm-level earnings and future stock returns that translates to the aggregate level in more synchronous and concentrated markets. Our results remain robust after controlling for various macroeconomic variables and in alternative samples."},
+ {t:"Performance Implications of Hedging with Industry ETFs", j:"Global Finance Journal", y:2024, v:"61, 100990", w:"K. Ozgur Demirtas, A. Doruk Gunaydin and Mustafa Öztekin", d:"10.1016/j.gfj.2024.100990", s:"4362264",
+  a:"Extant research documents that hedge funds which bet on positive earnings surprises manage their sector risk by shorting industry exchange-traded funds (ETFs). We add to this literature by evaluating the performance of a hypothetical hedge fund that can anticipate positive earnings news. We construct return series for a naked strategy that only takes long stock positions and a hedged strategy that also holds short positions in industry ETFs around earnings announcements with positive content. Our main result is that hedging with industry ETFs improves fund performance based on various reward-to-risk ratios. This finding holds in various equity subsamples and both strategies tend to perform better among riskier stocks."},
+ {t:"Mood Seasonality Around the Globe", j:"Pacific-Basin Finance Journal", y:2023, v:"82, 102171", w:"K. Ozgur Demirtas, A. Doruk Gunaydin and Imra Kirli", d:"10.1016/j.pacfin.2023.102171", s:"4021479", a:"This paper examines the existence of mood seasonality, documented by Hirshleifer et al. (2020, JFE) for the cross-section of US equity returns, in an international setting. First, we confirm the results of the original study. Next, we extend these findings to non-US markets and show that they are not sample-specific. A stock’s relative historical seasonal returns are positively correlated with its relative future seasonal returns during similar or congruent mood periods and negatively related with its relative future seasonal returns during dissimilar or non-congruent mood periods. Moreover, both regression and portfolio analyses indicate that mood beta, the sensitivity of equity returns to aggregate investor mood, helps explain these mood seasonality effects."},
+ {t:"Average Skewness in Global Equity Markets", j:"International Review of Finance", y:2023, v:"23(2), 245–271", w:"K. Ozgur Demirtas, A. Doruk Gunaydin and Imra Kirli", d:"10.1111/irfi.12395", s:"3699127",
+  a:"This paper examines the predictive power of average skewness, defined as the average of monthly skewness values across stocks, documented by the prior literature for US market returns in an international setting. First, we confirm the validity of the results in the original study and show that the intertemporal relation between average skewness and aggregate returns becomes weaker in an alternative sample period. Second, when we repeat the analysis in 22 developed non-US markets, we find that average skewness has no robust predictive power for future market returns. The loss of forecasting power in the international sample does not depend on the method used to calculate average skewness or the regression specification and is supported by additional out-of-sample tests and subsample analysis."},
+ {t:"Price Discovery in Emerging Market ETFs", j:"Applied Economics", y:2022, v:"54(47), 5476–5496", w:"K. Ozgur Demirtas, A. Doruk Gunaydin and Mustafa Oztekin", d:"10.1080/00036846.2022.2047596", s:"3706070", a:"This study investigates the price discovery role of exchange-traded funds (ETFs) by examining the predictive relation between the returns of emerging market ETFs traded in the US and the returns to the aggregate equity indices that they track. In a sample that covers 18 countries, we find that ETF returns can predict one-day-ahead returns of their underlying indices. This relation is robust after controlling for the non-synchronicity between markets, serial correlation in index returns, and various determinants of aggregate returns. Moreover, the predictive relation is more pronounced during periods of higher volatility and evidence for bidirectional spillover effects is weak. We also find that an out-of-sample rolling window strategy outperforms investing in the market index several-fold in the majority of the markets, especially in the high-volatility subsample."},
+ {t:"Momentum and Downside Risk in Emerging Markets", j:"Journal of Portfolio Management", y:2022, v:"48(8), 44–58", w:"K. Ozgur Demirtas, A. Doruk Gunaydin and Imra Kirli", d:"10.3905/jpm.2022.1.369", s:"",
+  a:"Momentum strategies have been shown to be robust across asset classes and time periods. The authors examine the momentum effect in an updated sample of emerging markets and show that a zero-cost strategy that purchases past winners and sells past losers generates significantly positive returns in an overwhelming majority of countries. Momentum returns tend to be higher than aggregate returns in terms of their averages, Sharpe ratios, and alphas. On the flip side, momentum strategy returns are negatively skewed and negatively exposed to the market, consistent with crash behavior documented in the literature. The authors calculate performance measures that scale mean returns by various downside risk metrics and find that the momentum strategy continues to outperform local market indexes even after this adjustment."},
+ {t:"The Impact of Debt Covenants on Earnings Announcement Returns", j:"Applied Economics", y:2021, v:"53(50), 5826–5842", w:"Evrim Akdogu", d:"10.1080/00036846.2021.1931006", s:"3415902",
+  a:"We study the impact of debt covenants on earnings announcement returns by creating 10 covenant groups and a covenant index using event-study methodology. We find that during bad news, whether it stems from a bad earnings surprise or a negative average market reaction, both the index and most covenant groups display a significantly negative impact on announcement returns. For good news, particularly when the market reaction is positive on average, we also observe a significantly positive effect from some covenant groups, but not the index. One exception is the debt issue restriction covenant which shows significant effects in the opposite direction of the market reaction. The strongest impact on returns comes mostly from debt-related covenants such as leverage tests, cross-default clause and debt issue restrictions. Among the merger-related (shareholder payout) covenants, poison put (share repurchase) exhibits the largest impact. Finally, we also show that regardless of firm characteristics, risk measures or exposure to information asymmetry, covenants have a negative impact on announcement returns for all firms when the news is bad. For the full sample and the good news subsample, however, we find that small, risky firms with high information asymmetry issues are rewarded by the market and vice versa."},
+ {t:"Predicting Equity Returns in Emerging Markets", j:"Emerging Markets Finance and Trade", y:2021, v:"57(13), 3721–3738", w:"K. Ozgur Demirtas and A. Doruk Gunaydin", d:"10.1080/1540496X.2020.1822808", s:"3225034",
+  a:"This study investigates the relation between firm-specific attributes and future equity returns in 23 emerging markets. Equal-weighted portfolio returns reveal strong evidence of short-term momentum (rather than reversal) and medium-term return momentum. We also find evidence that market beta, book-to-market ratio and downside risk metrics predict equity returns, however, these relations get weaker once value-weighting is used. In univariate regressions, smaller firms with higher idiosyncratic volatility, lottery-like characteristics and stock-specific downside risk are associated with higher future returns, however, these relations disappear in a multivariate setting. We conclude that the most robust cross-sectional effects are short- and medium-term return momentum."},
+ {t:"Left-Tail Momentum: Underreaction to Bad News, Costly Arbitrage and Equity Returns", j:"Journal of Financial Economics", y:2020, v:"135(3), 725–753", w:"Turan G. Bali, K. Ozgur Demirtas and A. Doruk Gunaydin", d:"10.1016/j.jfineco.2019.07.006", s:"3070777", a:"This paper documents a significantly negative cross-sectional relation between left-tail risk and future returns on individual stocks trading in the U.S. and international countries. We provide a behavioral explanation to this anomaly based on the idea that investors underestimate the persistence in left-tail risk and overprice stocks with large recent losses. Thus, low returns in the left-tail of the distribution persist into the future causing left-tail return momentum. We find that the left-tail risk anomaly is stronger for stocks that are more likely to be held by retail investors, that receive less investor attention and that are costlier to arbitrage."},
+ {t:"Investor Reaction to Accounting Misstatements under IFRS: Australian Evidence", j:"Accounting & Finance", y:2020, v:"60(3), 2467–2512", w:"John Goodwin, Aziz Simsir and Kamran Ahmed", d:"10.1111/acfi.12395", s:"2844799",
+  a:"We examine the investor reaction to misstatement news for Australian listed firms from 2006 to 2013. We find 4.1 percent of firm-years have a misstatement and 79 percent of misstatements are disclosed initially only in the periodic filings (stealth misstatements). We find no investor reaction for the average misstatement, reactions of between −2.3 percent and −2.8 percent (−1.5 and −1.7 percent) for misstatements that reduce prior-period earnings or equity (affect revenue) and reactions of between −1.3 and −2.7 percent for non-stealth misstatements. Investor reactions are more negative for non-stealth misstatements that reduce prior-period earnings or equity than for stealth misstatements."},
+ {t:"Downside Beta and the Cross-Section of Equity Returns: A Decade Later", j:"European Financial Management", y:2020, v:"26(2), 316–347", w:"K. Ozgur Demirtas and A. Doruk Gunaydin", d:"10.1111/eufm.12258", s:"3038690",
+  a:"This study reexamines the relation between downside beta and equity returns in the United States. First, we replicate the 2006 work of Ang, Chen, and Xing who find a positive relation between downside beta and future equity returns for equal-weighted portfolios of NYSE stocks. We show that this relation doesn't hold after using value-weighted returns or controlling for various return determinants. We also extend the original sample, add AMEX/NASDAQ stocks or utilize alternative downside beta measures and still find no downside risk premium. We focus on factor analysis results, persistence of downside beta, and various subsamples to understand the economic reasons behind the findings."},
+ {t:"Decomposing Value Globally", j:"Applied Economics", y:2020, v:"52(42), 4659–4676", w:"K. Ozgur Demirtas, A. Doruk Gunaydin and Imra Kirli", d:"10.1080/00036846.2020.1739614", s:"3408440",
+  a:"This paper utilizes an international context and revisits the findings which argue that the positive relation between book-to-market ratio and future equity returns is driven by historical changes in firm size in the US. After confirming these results in the US setting both in the original and a more recent sample period, we find that they do not hold in regions outside the US. In the international sample, book-to-market ratio has a significantly positive relation with future equity returns even after changes in firm size are controlled for in regression analyses. This positive relation is again visible when the orthogonal component of book-to-market ratio (which is independent from changes in firm size) is used as a sorting variable in portfolio analyses. Country-level analyses confirm the findings from regional analyses."},
+ {t:"Global Downside Risk and Equity Returns", j:"Journal of International Money and Finance", y:2019, v:"98, 102065", w:"Turan G. Bali, K. Ozgur Demirtas and A. Doruk Gunaydin", d:"10.1016/j.jimonfin.2019.102065", s:"3422621", a:"This paper reexamines the relation between various downside risk measures and future equity returns in a global context that spans 26 developed markets. We find that there is no significantly positive relation between systematic downside risk and the cross-section of equity returns, and in fact, this relation is mostly negative. Moreover, stock-specific risk measures such as lower partial moment or extreme left tail risk measures such as value-at-risk and expected shortfall have a negative predictive relation with future equity returns. These negative relations are weaker but still observable for value-weighted portfolios. Focusing on additional test assets indicates a significantly negative relation between downside risk and future returns at the portfolio level whereas this relation is flat at the equity index level."},
+ {t:"Downside Beta and Equity Returns around the World", j:"Journal of Portfolio Management", y:2018, v:"44(7), 39–54", w:"Turan G. Bali, K. Ozgur Demirtas and A. Doruk Gunaydin", d:"10.3905/jpm.2018.1.080", s:"2798580",
+  a:"In this article, the authors investigate the relation between downside beta and stock returns in a global context using more than 170 million daily return observations. Contrary to the results in the U.S. equity market, they find that downside beta does not explain the cross-sectional differences in future and contemporaneous returns in an international setting. The results are robust to using different methods to estimate downside beta, omitting the U.S. stocks from the global sample, using alternative global pricing factors, and replicating the analysis for various country groupings. The empirical results of this article overturn the heavily cited finding on the relation between downside beta and equity returns."},
+ {t:"Liquidity and Equity Returns in Borsa Istanbul", j:"Applied Economics", y:2016, v:"48(52), 5075–5092", w:"K. Ozgur Demirtas and A. Doruk Gunaydin", d:"10.1080/00036846.2016.1170935", s:"2605791",
+  a:"We investigate the relationship between expected returns and liquidity measures in Borsa Istanbul. To do so, we gather a wide range of illiquidity measures that can be applied to the market. Firm-level cross-sectional regressions indicate that there is a positive relationship between various illiquidity measures and one-month to six-month ahead stock returns. Findings of the paper are robust after using different sample periods and controlling for well-known priced factors such as market beta, size, book-to-market and momentum. The portfolio analysis reveals that stocks that are in the highest illiquidity quintile earn 7.2% to 19.2% higher annual returns than those in the lowest illiquidity quintile."},
+ {t:"Share Issuance and Equity Returns in Borsa Istanbul", j:"International Review of Economics and Finance", y:2016, v:"43, 320–333", w:"K. Ozgur Demirtas and Alper Erdogan", d:"10.1016/j.iref.2015.12.005", s:"2469717",
+  a:"This paper investigates the predictive power of share issuance on equity returns in BIST. The share issuance measure which is the annual logarithmic change in shares outstanding that is adjusted for distribution events is not significantly related to expected equity returns in a univariate setting. This is due to the prevalence of rights offerings in BIST and the consequent mechanical relation between the issuance measure and the book-to-market effect. After controlling for book-to-market, size and momentum factors, there is a significantly negative relation between share issuance and expected returns, especially for longer return horizons. The results from the portfolio analysis confirm this finding and show that the portion of share issuance that cannot be explained by the book-to-market effect has a strong negative cross-sectional relation with expected equity returns in BIST between 1992 and 2011."},
+ {t:"Derivative Markets in Emerging Economies: A Survey", j:"International Review of Economics and Finance", y:2016, v:"42, 88–102", w:"K. Ozgur Demirtas and Koray Simsek", d:"10.1016/j.iref.2015.11.001", s:"2655554",
+  a:"We review the literature on derivatives in emerging markets. This young but booming literature appears to be concentrated on a few countries, but is quite rich in terms of subject coverage. We classify these topics based on the generally recognized functions of derivative markets and restrict the review to the set of top journals in finance and those that specialize on emerging markets or derivatives."},
+ {t:"Risk-Adjusted Performances of World Equity Indices", j:"Emerging Markets Finance and Trade", y:2016, v:"52, 706–721", w:"K. Ozgur Demirtas", d:"10.1080/1540496X.2015.1011558", s:"2160773", a:"This paper investigates whether equity indices of 24 emerging and 28 developed markets compensate their investors equally after taking risk into account, and examines the predictive power of reward-to-risk ratios for expected market returns. We place special emphasis on downside risk by calculating both nonparametric and parametric value at risk. We find that when all 52 markets are ranked based on their alternative reward-to-risk ratios, almost all of the countries in the top quartile are emerging markets whereas almost all of the countries in the bottom quartile are developed markets. The pooled means of the reward-to-risk ratios are significantly higher for emerging markets compared to those of developed markets. Our main analysis reveals that there is a significantly positive relation between various reward-to-risk metrics and expected market returns. Both portfolio analysis and cross-sectional regressions are utilized to examine this relation."},
+ {t:"Implied Volatility Spreads and Expected Market Returns", j:"Journal of Business & Economic Statistics", y:2015, v:"33(1), 87–101", w:"Turan G. Bali and K. Ozgur Demirtas", d:"10.1080/07350015.2014.923776", s:"1993289", a:"This paper investigates the intertemporal relation between volatility spreads and expected returns on the aggregate stock market. We provide evidence for a significantly negative link between volatility spreads and expected returns at the daily and weekly frequencies. We argue that this link is driven by the information flow from option markets to stock markets. The documented relation is significantly stronger for the periods during which (i) S&P 500 constituent firms announce their earnings; (ii) cash flow and discount rate news are large in magnitude; and (iii) consumer sentiment index takes extreme values. The intertemporal relation remains strongly negative after controlling for conditional volatility, variance risk premium and macroeconomic variables. Moreover, a trading strategy based on the intertemporal relation with volatility spreads has higher portfolio returns compared to a passive strategy of investing in the S&P 500 index, after transaction costs are taken into account."},
+ {t:"Cross-Listed Bonds, Information Asymmetry and Conservatism in Credit Ratings", j:"Journal of Money, Credit and Banking", y:2015, v:"47(5), 897–929", w:"Aloke Ghosh, Meng Yan and Jieying Zhang", d:"10.1111/jmcb.12232", s:"1670215",
+  a:"We propose information asymmetry as an additional explanation for rating conservatism. Because information asymmetry is likely higher for cross-listed bonds than for U.S. bonds, we expect and find that cross-listed bonds are rated more conservatively than U.S. domestic bonds at issuance. Further, cross-listed bonds receive less frequent upgrades and take longer to be upgraded after issuance. Because lower ratings might also reflect higher default risk based on agencies' private information, we conduct additional tests to discriminate between the rating conservatism and private information explanations. The results are consistent with ratings conservatism and inconsistent with the private information explanation."},
+ {t:"Studies of Equity Returns in Emerging Markets: A Literature Review", j:"Emerging Markets Finance and Trade", y:2015, v:"51(4), 757–773", w:"K. Ozgur Demirtas and Koray Simsek", d:"10.1080/1540496X.2015.1046347", s:"2441823", a:"We review the literature on empirical asset pricing in emerging markets. This literature is quite diverse and almost thirty years old. In order to make this task manageable, we focus on equity markets and limit the topics to return predictability and volatility modeling as well as restricting the review to the set of top journals in finance and those that specialize on emerging markets."},
+ {t:"Macroeconomic Factors and Equity Returns in Borsa Istanbul", j:"İktisat İşletme ve Finans", y:2015, v:"30(349), 9–30", w:"K. Ozgur Demirtas and Alper Erdoğan", d:"10.3848/iif.2015.349.4334", s:"2498031",
+  a:"This paper investigates equity return exposure to various macroeconomic factors and the performance of factor betas in predicting the cross-sectional variation in stock returns. We utilize a two-step procedure to directly test the implications of the Arbitrage Pricing Theory. First, we calculate monthly factor betas and then, we estimate the sensitivity of equity returns towards the factor betas. We find that (i) there exists a negative and significant relation between interest rate betas and future equity returns; (ii) the inclusion of market, book-to-market, size and momentum factor betas does not subsume the predictive power of the interest rate beta; and (iii) these results are driven by the debt-to-equity ratios of individual firms. We conclude that the financial leverage driven sensitivity of returns towards interest rates is a priced risk factor in the Turkish stock market."},
+ {t:"Volatility Spreads and Earnings Announcement Returns", j:"Journal of Banking and Finance", y:2014, v:"38(1), 205–215", w:"", d:"10.1016/j.jbankfin.2013.10.007", s:"1512046",
+  a:"Prior research documents that volatility spreads predict stock returns. If the trading activity of informed investors is an important driver of volatility spreads, then the predictability of stock returns should be more pronounced during major information events. This paper investigates whether the predictability of equity returns by volatility spreads is stronger during earnings announcements. Volatility spreads are measured by the implied volatility differences between pairs of strike price and expiration date matched put and call options and capture price pressures in the option market. During a two-day earnings announcement window, the abnormal returns to the quintile that includes stocks with relatively expensive call options is more than 1.5 percent greater than the abnormal returns to the quintile that includes stocks with relatively expensive put options. This result is robust after measuring volatility spreads in alternative ways and controlling for firm characteristics and lagged equity returns. The degree of announcement return predictability is stronger when volatility spreads are measured using more liquid options, the information environment is more asymmetric, and stock liquidity is low."},
+ {t:"Downside Risk in Emerging Markets", j:"Emerging Markets Finance and Trade", y:2013, v:"49(3), 65–83", w:"K. Ozgur Demirtas", d:"10.2753/REE1540-496X490306", s:"1986137",
+  a:"This paper investigates the relation between downside risk and expected returns on the aggregate stock market in an international context. Nonparametric and parametric Value at Risk (VaR) are used as measures of downside risk to determine the existence of a risk-return tradeoff. For emerging markets, fixed-effects panel data regressions provide evidence for a significantly positive relationship between monthly expected market returns and downside risk. This result is robust after controlling for aggregate dividend yield and price-to-fundamental ratios. The relationship between expected returns and downside risk is weaker for developed markets and vanishes when control variables are included in the specification."},
+ {t:"Reward-to-Risk Ratios in Turkish Financial Markets", j:"İktisat İşletme ve Finans", y:2013, v:"28(322), 9–32", w:"K. Ozgur Demirtas", d:"10.3848/iif.2013.323.3550", s:"2030019",
+  a:"This paper investigates how reward-to-risk ratios compare among various government debt security (GDS) indices and sector indices in the Istanbul Stock Exchange. Risk is measured by either standard deviation or nonparametric and parametric value at risk. We find that the GDS indices have higher reward-to-risk ratios compared to the sector indices. GDS indices with longer maturities have lower reward-to-risk ratios and this reduction is especially pronounced when the ratios take downside risk into account. The reward-to-risk rankings for the sector indices are similar for each measure and the results are robust to currency conversion."},
+ {t:"The Performance of Hedge Fund Indices", j:"Borsa Istanbul Review", y:2013, v:"13(3), 30–52", w:"Turan G. Bali and K. Ozgur Demirtas", d:"10.1016/j.bir.2013.10.007", s:"", note:"Reprinted from Investing in Hedge Funds: A Guide to Measuring Risk and Return Characteristics, Academic Press, 2013",
+  a:"This paper investigates the performance of various strategy-specific and composite hedge fund indices. Given the flexible and nonlinear investment mandates of hedge funds, various risk metrics that take factors such as extreme events and losses with respect to previous peaks are considered. Our analysis compares the risk-adjusted performances of hedge fund indices among themselves, with respect to the overall equity market and over time. Special attention is given to the distinction between investable and non-investable hedge fund indices. We find that the risk-adjusted performances of most hedge fund indices deteriorate over time. Although many hedge fund indices outperform a broad equity index in the full sample period, most hedge fund indices have highly negative returns during market downturns which sheds suspicion over the diversification benefits of investing hedge funds. We also find that non-investable indices are superior performers with respect to their investable counterparts. Finally, the comparison of performance among various indices has little dependence on which particular risk metric is used."}
+];
+
+const BOOKS = [
+ {t:"Investing in Hedge Funds: A Guide to Measuring Risk and Return Characteristics", y:2013, m:"Academic Press, Amsterdam", w:"Turan G. Bali and K. Ozgur Demirtas", links:[["Publisher","https://www.sciencedirect.com/book/9780124047310/investing-in-hedge-funds"]]}
+];
+const CHAPTERS = [
+ {t:"Hedge Fund Strategies in the Post-Crisis Era", y:2021, m:"In D. Cumming and G. Wood (Eds.), <em>The Oxford Handbook of Hedge Funds</em>, Oxford University Press", w:"Turan G. Bali and A. Doruk Gunaydin", links:[["Chapter",doi("10.1093/oxfordhb/9780198840954.013.24")]]},
+ {t:"Reward-to-Risk Ratios of Funds of Hedge Funds", y:2013, m:"In G. N. Gregoriou (Ed.), <em>Reconsidering Funds of Hedge Funds</em>, Academic Press, 275–287", w:"Turan G. Bali and K. Ozgur Demirtas", links:[["Chapter",doi("10.1016/B978-0-12-401699-6.00017-4")]]},
+ {t:"The Intertemporal Relation between Tail Risk and Funds of Hedge Funds Returns", y:2013, m:"In G. N. Gregoriou (Ed.), <em>Reconsidering Funds of Hedge Funds</em>, Academic Press, 381–392", w:"Turan G. Bali and K. Ozgur Demirtas", links:[["Chapter",doi("10.1016/B978-0-12-401699-6.00023-X")]]},
+ {t:"International Equity Markets: Risk and Return", y:2012, m:"In H. K. Baker and L. A. Riddick (Eds.), <em>International Finance: A Survey</em>, Oxford University Press, 184–209", w:"Turan G. Bali and K. Ozgur Demirtas", links:[["Chapter",doi("10.1093/acprof:oso/9780199754656.003.0009")]]}
+];
+
+const CEF_BASE = "https://cef.sabanciuniv.edu/uploads/studies/";
+const REPORTS = [
+ {t:"The Cross-Section of Stock Returns in Borsa Istanbul", y:2026, f:"borsa-istanbul-da-pay-getirilerinin-kesiti.pdf"},
+ {t:"Investor Memory and Equity Returns in Borsa Istanbul", y:2025, w:"Aynur Dilan Tosun", f:"yatirimci-hafizasi-ve-borsa-istanbul-da-pay-getirileri.pdf"},
+ {t:"Behavioral Anomalies in Borsa Istanbul", y:2025, w:"Aynur Dilan Tosun", f:"behavioral-anomalies-in-borsa-istanbul.pdf"},
+ {t:"Carbon Emissions and Firm Attributes in Turkey", y:2024, f:"carbon-emissions-and-firm-properties-in-turkiye.pdf"},
+ {t:"Carbon Emissions of Turkish Companies", y:2023, f:"carbon-emissions-of-turkish-companies.pdf"},
+ {t:"Financial Inclusion in Turkey", y:2023, f:"financial-inclusion-in-turkey.pdf"},
+ {t:"Financial Inclusion in the World", y:2023, f:"financial-inclusion-in-the-world.pdf"},
+ {t:"Sectoral Indices in Borsa Istanbul during the Covid-19 Pandemic", y:2022, f:"sectoral-indices-in-borsa-istanbul-during-the-covid-19-pandemic.pdf"},
+ {t:"Mood Seasonality in Turkish Equity Markets", y:2021, w:"Imra Kirli", f:"mood-seasonality-in-turkish-equity-markets.pdf"},
+ {t:"Market Skewness, Average Skewness and Aggregate Returns in Borsa Istanbul", y:2021, w:"Imra Kirli", f:"market-skewness-average-skewness-and-aggregate-returns-in-borsa-istanbul.pdf"},
+ {t:"Equity Pricing Factors in Turkish Markets", y:2020, w:"A. Doruk Gunaydin", f:"pricing-factors-in-turkey-market-share.pdf", pub:["Published in <em>Uluslararası Yönetim İktisat ve İşletme Dergisi</em> 17, 2021, 127–145", doi("10.17130/ijmeb.833978")]},
+ {t:"Equity Return Anomalies in Turkish Markets", y:2019, w:"A. Doruk Gunaydin", f:"equity-return-anomalies-in-turkish-markets.pdf", pub:["Published in <em>Journal of Economics, Finance and Accounting</em> 7, 2020, 409–418", doi("10.17261/Pressacademia.2020.1372")]},
+ {t:"Comparative Performance Analysis of Investment Vehicles in Turkey", y:2017, w:"K. Ozgur Demirtas", f:"comparat-ive-performance-anal-ysis-of-investment-vehicles-in-turkey.pdf"},
+ {t:"Historical Performance Analysis of Country Equity Indices", y:2017, w:"K. Ozgur Demirtas and A. Doruk Gunaydin", f:"historical-performance-analysis-of-country-equity-indices.pdf"}
+];
+
+const YT = id => "https://www.youtube.com/watch?v=" + id;
+const SERIES = [
+ {t:"Machine Learning in Finance", tr:"Finansta Makine Öğrenmesi", eps:[
+  ["Olanaklar ve Tuzaklar","PfaBqUUsao0"],["Gözetimli Öğrenme","br3C5aNWzOg"],["Portföyler, Alım-Satım ve Optimizasyon","oS4DlDIYW7E"],["Sınırlar, Riskler ve Gelecek","uYZP2vIw6QM"]]},
+ {t:"Sustainability", tr:"Sürdürülebilirlik", eps:[
+  ["Çevresel Faktörler","5D58T03-jBU"],["Çevre ve Finans","qN4T256N2fA"],["Çevre ve Ekonomik Fırsatlar","14P5KZT89iY"],["Sosyal Faktörler","yxLt8RkypX4"]]},
+ {t:"Behavioral Finance", tr:"Davranışsal Finans", eps:[
+  ["Davranışsal Varlık Fiyatlama: Tarihçe","oa_K2KxT-zU"],["Davranışsal Varlık Fiyatlama: Ekstrapolasyon (1. Bölüm)","_ZMMqCpTd24"],["Davranışsal Varlık Fiyatlama: Ekstrapolasyon (2. Bölüm)","jPurZah_sBs"],["Davranışsal Varlık Fiyatlama: Beklentiler","pJoPHyf18s0"],["Davranışsal Varlık Fiyatlama: Tercihler","WSm1XiFJ18k"],["Davranışsal Varlık Fiyatlama: Sınırlı Rasyonellik","mTxxA_7awno"],["Borsa İstanbul'da Davranışsal Anomaliler","7RXqARAJj7o"],["Davranışsal Kurumsal Finans: Giriş","E9nwS-K2eWU"],["Davranışsal Kurumsal Finans: Sermaye Bütçeleme","Q1kJrUszKJU"],["Davranışsal Kurumsal Finans: Sermaye Yapısı ve Halka Arzlar","P_pD6lbwWYc"],["Davranışsal Kurumsal Finans: Birleşmeler ve Satınalmalar","RD38mJSnhnA"]]},
+ {t:"Derivatives", tr:"Türev Ürünler", eps:[
+  ["Türev Ürünleri",null],["Forward ve Vadeli İşlem Sözleşmeleri","DxYYGc0z31s"],["Opsiyon Sözleşmeleri (1. Bölüm)","SmJO6Xgemxs"],["Opsiyon Sözleşmeleri (2. Bölüm)","RdIdV6TSJ_I"],["Opsiyon Stratejileri (1. Bölüm)","EjPWUmtzqU8"],["Opsiyon Stratejileri (2. Bölüm)","ZKKKOp2mT5I"],["Faiz Swap Sözleşmeleri","cHQBfqjdHyw"],["Döviz Swap Sözleşmeleri","dS26LU1Qqxw"],["Opsiyon Fiyatlama ve BSM Modeli","fsy4chNOHpc"],["Opsiyonlarda Yunan Harfleri","Q1Ds4uXlTVw"],["Egzotik Opsiyonlar","CBeAYPkpDUI"],["ESG ve Türev Ürünler","y8MdAfE-ya8"]]}
+];
+
+const TOPICS = [
+ {t:"The 2026 fund crisis and investor protection", d:"Commentary on the investment fund crisis in Turkish markets, its effect on retail investors and the regulatory response.", items:[
+  {t:"The fund scandal: how small investors were drawn into the crisis", o:"BBC News Türkçe (video)", date:"Oct 2026", tr:true, u:"https://www.youtube.com/watch?v=Nzn0P9bol9k"},
+  {t:"Why is the Capital Markets Board being criticised over the fund crisis?", o:"BBC News Türkçe", date:"Sep 2026", tr:true, u:"https://www.bbc.com/turkce/articles/c6kg09x8yjn8o"},
+  {t:"How did the fund crisis on the stock exchange start, and are investors at risk?", o:"BBC News Türkçe", date:"Sep 2026", tr:true, u:"https://www.bbc.com/turkce/articles/cxvgyvndqepyo"}
+ ]},
+ {t:"Climate finance and the carbon premium", d:"Why high-emission firms earn higher stock returns, and whether markets price carbon transition risk.", items:[
+  {t:"Getting the measure of business research downloads — and the rise of AI", o:"Financial Times", date:"Nov 2025", note:"Our paper “Does the Carbon Premium Reflect Risk or Outperformance?” featured among the FT's ten most-downloaded business research papers.", u:"https://www.ft.com/content/4340e9a8-783f-46f3-86c8-78fa36f3dd36"},
+  {t:"Why carbon emissions are associated with higher stock returns", o:"VoxEU (CEPR) column", date:"Feb 2024", note:"With K. Ozgur Demirtas, Alex Edmans and A. Doruk Gunaydin.", u:"https://cepr.org/voxeu/columns/why-carbon-emissions-are-associated-higher-stock-returns"},
+  {t:"Clean technology investments grew three times faster than AI investments", o:"Dünya", date:"Dec 2023", tr:true, note:"Interview on green investment, greenwashing and standards for green financial products after COP28.", u:"https://www.dunya.com/gundem/temiz-teknoloji-yatirimlari-yapay-zeka-yatirimlarindan-3-kat-fazla-buyudu-haberi-714579"}
+ ]},
+ {t:"Behavioral finance and investor decisions", d:"Public lectures on how psychology shapes investment choices.", items:[
+  {t:"Why and how do we make investment decisions?", o:"Science Academy, Meraklısına Bilim series", date:"Feb 2022", tr:true, u:"https://www.youtube.com/watch?v=L9apB3G7s74"}
+ ]}
+];
+
+const TEACHING = [
+ {l:"Undergraduate", c:[["Financial Management"],["Investments"],["Derivative Securities",1],["Behavioral Finance",1]]},
+ {l:"Master's", c:[["Portfolio Theory"],["Fixed-Income Analytics"],["Derivative Securities",1],["Financial Risk Management",1],["Valuation"],["Principles of Finance"]]},
+ {l:"Doctoral", c:[["Asset Pricing Theory"],["Empirical Asset Pricing",1]]}
+];
+
+/* ---------- render ---------- */
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+let absId = 0;
+function absParts(a){
+  if(!a) return ["",""];
+  const id = "abs" + (++absId);
+  return [`<button class="btn abs" type="button" aria-expanded="false" aria-controls="${id}"><span class="car" aria-hidden="true">▸</span>Abstract</button>`,
+          `<div class="abstract" id="${id}" hidden>${esc(a)}</div>`];
+}
+const link = (label,u) => `<a class="btn" href="${u}">${label}</a>`;
+
+function renderWorking(){
+  document.getElementById("wp").innerHTML = WORKING.map(p=>{
+    const [b,box]=absParts(p.a);
+    const extra=(p.extra||[]).map(([l,u])=>link(l,u)).join("");
+    return `<li class="entry"><span class="yr">${p.y}</span><div class="body">
+      <a class="ttl" href="${ssrn(p.s)}">${esc(p.t)}</a>
+      <div class="meta">with ${esc(p.w)}</div>
+      <div class="actions">${b}${link("SSRN",ssrn(p.s))}${extra}</div>${box}</div></li>`;
+  }).join("");
+}
+function renderPubs(){
+  document.getElementById("pubs").innerHTML = PUBS.map(p=>{
+    const [b,box]=absParts(p.a);
+    const w = p.w ? `<div class="meta">with ${esc(p.w)}</div>` : `<div class="meta">Single-authored</div>`;
+    const note = p.note ? `<div class="meta">${esc(p.note)}</div>` : "";
+    return `<li class="entry"><span class="yr">${p.y}</span><div class="body">
+      <a class="ttl" href="${doi(p.d)}">${esc(p.t)}</a>
+      <div class="meta"><em>${esc(p.j)}</em>, ${esc(p.v)}</div>${w}${note}
+      <div class="actions">${b}${link("Journal version",doi(p.d))}${p.s?link("Working paper (SSRN)",ssrn(p.s)):""}</div>${box}</div></li>`;
+  }).join("");
+}
+function renderSimple(el, arr){
+  document.getElementById(el).innerHTML = arr.map(p=>`<li class="entry"><span class="yr">${p.y}</span><div class="body">
+    <a class="ttl" href="${p.links[0][1]}">${esc(p.t)}</a>
+    <div class="meta">${p.m}</div><div class="meta">with ${esc(p.w)}</div>
+    <div class="actions">${p.links.map(([l,u])=>link(l,u)).join("")}</div></div></li>`).join("");
+}
+function renderCEF(){
+  document.getElementById("reports").innerHTML = REPORTS.map(r=>`<li class="entry"><span class="yr">${r.y}</span><div class="body">
+    <a class="ttl" href="${CEF_BASE+r.f}">${esc(r.t)}</a>
+    ${r.w?`<div class="meta">with ${esc(r.w)}</div>`:""}
+    ${r.pub?`<div class="meta">${r.pub[0]}</div>`:""}
+    <div class="actions">${link("Report (PDF)",CEF_BASE+r.f)}${r.pub?link("Journal version",r.pub[1]):""}</div></div></li>`).join("");
+  document.getElementById("series").innerHTML = SERIES.map(s=>`<div class="ser">
+    <span class="n">${s.eps.length} ep.</span><div style="min-width:0">
+    <h3>${esc(s.t)}</h3><div class="sub">${esc(s.tr)} · in Turkish</div>
+    <ol class="eps">${s.eps.map(([n,id],i)=>`<li><span>${i+1}</span><a href="${id?YT(id):"https://www.youtube.com/@CenterofExcellenceinFinance/videos"}">${esc(n)}</a></li>`).join("")}</ol></div></div>`).join("");
+}
+function renderMedia(){
+  document.getElementById("topics").innerHTML = TOPICS.map(t=>`<div class="block">
+    <h2>${esc(t.t)}</h2><div class="topic"><p>${esc(t.d)}</p></div>
+    <ul class="list">${t.items.map(i=>`<li class="entry"><span class="yr">${i.date}</span><div class="body">
+      <a class="ttl" href="${i.u}">${esc(i.t)}</a>
+      <div class="meta"><span class="outlet">${esc(i.o)}</span>${i.tr?'<span class="tag">TR</span>':""}</div>
+      ${i.note?`<div class="meta">${esc(i.note)}</div>`:""}</div></li>`).join("")}</ul></div>`).join("");
+}
+function renderTeaching(){
+  document.getElementById("levels").innerHTML = TEACHING.map(l=>`<div class="level"><h3>${l.l}</h3>
+    <ul class="courses">${l.c.map(([n,now])=>`<li class="${now?"now":""}">${esc(n)}</li>`).join("")}</ul></div>`).join("");
+}
+renderWorking(); renderPubs(); renderSimple("books",BOOKS); renderSimple("chapters",CHAPTERS); renderCEF(); renderMedia(); renderTeaching();
+
+document.addEventListener("click", e=>{
+  const b = e.target.closest(".btn.abs"); if(!b) return;
+  const box = document.getElementById(b.getAttribute("aria-controls"));
+  const open = b.getAttribute("aria-expanded")==="true";
+  b.setAttribute("aria-expanded", String(!open)); box.hidden = open;
+});
+
+/* ---------- views ---------- */
+const VIEWS = ["home","research","cef","media","teaching"];
+function show(){
+  const v = (location.hash||"#home").slice(1);
+  const cur = VIEWS.includes(v) ? v : "home";
+  VIEWS.forEach(n=>{ document.getElementById("v-"+n).hidden = n!==cur; });
+  document.querySelectorAll("nav a[data-view]").forEach(a=>{
+    if(a.dataset.view===cur) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", show); show();
+</script>
+</body>
+</html>
