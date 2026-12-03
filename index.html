@@ -237,6 +237,8 @@ const ssrn = id => "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=" + id;
 const doi = d => "https://doi.org/" + d;
 
 const WORKING = [
+ {t:"Investor Attention, Market Structure, and the Persistence of Return Anomalies", w:"", y:2026, s:"7780201",
+  a:"Cross-sectional return anomalies confront empirical asset pricing with an awkward pair of facts. Hundreds of predictors have survived peer review at the discipline's most demanding outlets, yet a substantial literature questions whether they replicate at all, and a further literature documents that those which do replicate tend to weaken over time. This review reconciles the two once anomalies are understood as the joint product of opposing forces: investor attention, which generates mispricing, and market structure, which determines the speed and cost of its correction. Persistence is the residual. The framing turns the replication controversy from a methodological dispute into a substantive economic question, and explains why post-publication decay in anomaly returns is robust in the United States but not in most other markets. We survey the attention, microstructure, and persistence literatures, set out the identification problem connecting them, and argue that credible out-of-sample testing requires structural rather than merely temporal variation."},
  {t:"Price-Path Convexity Around the World", w:"K. Ozgur Demirtas, A. Doruk Gunaydin and Aynur Dilan Tosun", y:2026, s:"7718798",
   a:"Gulen and Woeppel (2026) show that stocks with convex recent price paths earn lower subsequent returns in the US. We investigate whether this relation holds in 23 developed equity markets outside the US. A value-weighted strategy that buys low-convexity stocks and sells high-convexity stocks earns significantly positive returns in 18 markets and significantly positive factor model alphas in 17 markets with a median return of 0.79% per month which is almost identical to its US counterpart. None of the markets displays a significant relation of the opposite sign. The relation survives equal weighting, decile sorts, shorter estimation and holding horizons and firm-level controls. The magnitude of the convexity effect varies considerably across markets. In univariate tests, the effect is larger where investors are more individualistic and less financially literate, the demand for lottery-like stocks is stronger, and idiosyncratic volatility and price synchronicity are higher. These patterns are consistent with an explanation based on overextrapolation that persists where arbitrage is risky."},
  {t:"Institutions Meet Individual Investors: Resolution of Uncertainty in the Equity Market", w:"Turan G. Bali, A. Doruk Gunaydin and Thomas Jansson", y:2026, s:"6833059",
@@ -386,7 +388,7 @@ function renderWorking(){
     const extra=(p.extra||[]).map(([l,u])=>link(l,u)).join("");
     return `<li class="entry"><span class="yr">${p.y}</span><div class="body">
       <a class="ttl" href="${ssrn(p.s)}">${esc(p.t)}</a>
-      <div class="meta">with ${esc(p.w)}</div>
+      <div class="meta">${p.w?`with ${esc(p.w)}`:"Single-authored"}</div>
       <div class="actions">${b}${link("SSRN",ssrn(p.s))}${extra}</div>${box}</div></li>`;
   }).join("");
 }
