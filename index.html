@@ -189,11 +189,10 @@ footer{border-top:1px solid var(--rule);padding-block:20px;font-size:.85rem;colo
 <section class="view" id="v-research" hidden>
   <div class="page-head">
     <h1>Research</h1>
-    <p class="lede">Selected journal publications, working papers, other journal publications, books and book chapters, with abstracts.</p>
+    <p class="lede">Working papers, journal publications, books and book chapters, with abstracts.</p>
   </div>
-  <div class="block"><h2>Selected journal publications</h2><ul class="list" id="pubs-selected"></ul></div>
   <div class="block"><h2>Working papers</h2><ul class="list" id="wp"></ul></div>
-  <div class="block"><h2>Other journal publications</h2><ul class="list" id="pubs"></ul></div>
+  <div class="block"><h2>Journal publications</h2><ul class="list" id="pubs"></ul></div>
   <div class="block"><h2>Books</h2><ul class="list" id="books"></ul></div>
   <div class="block"><h2>Book chapters</h2><ul class="list" id="chapters"></ul></div>
 </section>
@@ -396,21 +395,8 @@ function renderWorking(){
       <div class="actions">${b}${link("SSRN",ssrn(p.s))}${extra}</div>${box}</div></li>`;
   }).join("");
 }
-/* Selected journal publications, newest first (by DOI). All others go under "Other journal publications". */
-const SELECTED = [
- "10.1016/j.jfineco.2019.07.006",   // JFE 2020
- "10.1016/j.jimonfin.2019.102065",  // JIMF 2019
- "10.1111/jmcb.12232",              // JMCB 2015
- "10.1080/07350015.2014.923776",    // JBES 2015
- "10.1016/j.jbankfin.2013.10.007"   // JBF 2014
-];
 function renderPubs(){
-  const sel = SELECTED.map(d=>PUBS.find(p=>p.d===d)).filter(Boolean);
-  const other = PUBS.filter(p=>!SELECTED.includes(p.d));
-  document.getElementById("pubs-selected").innerHTML = sel.map(pubItem).join("");
-  document.getElementById("pubs").innerHTML = other.map(pubItem).join("");
-}
-function pubItem(p){
+  document.getElementById("pubs").innerHTML = PUBS.map(p=>{
     const [b,box]=absParts(p.a);
     const w = p.w ? `<div class="meta">with ${esc(p.w)}</div>` : `<div class="meta">Single-authored</div>`;
     const note = p.note ? `<div class="meta">${esc(p.note)}</div>` : "";
@@ -418,6 +404,7 @@ function pubItem(p){
       <a class="ttl" href="${doi(p.d)}">${esc(p.t)}</a>
       <div class="meta"><em>${esc(p.j)}</em>, ${esc(p.v)}</div>${w}${note}
       <div class="actions">${b}${link("Journal version",doi(p.d))}${p.s?link("Working paper (SSRN)",ssrn(p.s)):""}</div>${box}</div></li>`;
+  }).join("");
 }
 function renderSimple(el, arr){
   document.getElementById(el).innerHTML = arr.map(p=>`<li class="entry"><span class="yr">${p.y}</span><div class="body">
